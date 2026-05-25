@@ -8,8 +8,8 @@
         body {
             margin: 0;
             padding: 0;
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
-            color: #fff;
+            background: linear-gradient(135deg, #fff5f7, #fce4ec, #f9f6f0);
+            color: #5c3a41;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
             justify-content: center;
@@ -17,58 +17,86 @@
             height: 100vh;
             overflow: hidden;
             text-align: center;
+            position: relative;
         }
+
+        .animation-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* الهلال الأبيض اللامع */
+        .moon {
+            position: absolute;
+            top: 10%;
+            left: 12%;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            box-shadow: 15px 15px 0 0 #ffffff;
+            transform: rotate(-15deg);
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+            animation: floatMoon 4s ease-in-out infinite;
+        }
+
+        /* حركة تساقط النجوم المستمرة */
+        .falling-item {
+            position: absolute;
+            top: -20px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0.2;
+            }
+        }
+
+        /* كارت التهنئة الأوف وايت الشفاف */
         .card {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 30px;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            max-width: 90%;
-            animation: fadeIn 1.5s ease-in-out;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 45px 30px;
+            border-radius: 28px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 35px rgba(224, 190, 196, 0.35);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            max-width: 85%;
+            z-index: 10;
+            animation: fadeIn 1.2s ease-out;
         }
+
         h1 {
-            color: #ffd700;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            color: #d81b60;
+            font-size: 2.3rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.9);
         }
+
         p {
-            font-size: 1.3rem;
-            line-height: 1.6;
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: #6d4c51;
         }
+
+        /* مستطيل الاسم بالبيبي بينك */
         .name-highlight {
-            color: #00ffcc;
+            color: #ffffff;
             font-weight: bold;
-            font-size: 1.6rem;
+            font-size: 1.55rem;
             display: block;
-            margin-top: 15px;
-            background: rgba(0,0,0,0.2);
-            padding: 10px;
-            border-radius: 8px;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="card">
-        <h1>✨ عيد أضحى مبارك ✨</h1>
-        <p>في هذه الأيام المباركة، نسأل الله أن يتقبل منا ومنكم صالح الأعمال، وأن يجعل أيامكم كلها فرحاً وسروراً.</p>
-        <div id="greeting-name" class="name-highlight">جنات تُهنئكم بعيد الأضحى المبارك 🤍</div>
-    </div>
-
-    <script>
-        const urlParams = new URLSearchParams(window.location.search);
-        const nameParam = urlParams.get('name');
-        if (nameParam) {
-            document.getElementById('greeting-name').innerText = decodeURIComponent(nameParam);
-        }
-    </script>
-
-</body>
-</html>
+            margin-top: 30px;
+            background: linear-gradient(135deg, #ff8da1, #ffb2c1);
+            padding: 14px;
+            border-radius: 18px;
+            box-shadow
+            
