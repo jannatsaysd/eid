@@ -8,6 +8,7 @@
         body {
             margin: 0;
             padding: 0;
+            /* خلفية متموجة ناعمة بالبيبي بينك والأوف وايت */
             background: linear-gradient(135deg, #fff5f7, #fce4ec, #f9f6f0);
             color: #5c3a41;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -20,6 +21,7 @@
             position: relative;
         }
 
+        /* حاوية العناصر المتساقطة */
         .animation-container {
             position: absolute;
             width: 100%;
@@ -44,7 +46,7 @@
             animation: floatMoon 4s ease-in-out infinite;
         }
 
-        /* حركة تساقط النجوم المستمرة */
+        /* حركة تساقط النجوم المستمرة مثل ستايل عبد الرحمن */
         .falling-item {
             position: absolute;
             top: -20px;
@@ -62,7 +64,7 @@
             }
         }
 
-        /* كارت التهنئة الأوف وايت الشفاف */
+        /* كارت التهنئة الأوف وايت الشفاف وناعم */
         .card {
             background: rgba(255, 255, 255, 0.7);
             padding: 45px 30px;
@@ -76,7 +78,7 @@
         }
 
         h1 {
-            color: #d81b60;
+            color: #d81b60; /* وردي مميز */
             font-size: 2.3rem;
             margin-bottom: 15px;
             text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.9);
@@ -88,7 +90,7 @@
             color: #6d4c51;
         }
 
-        /* مستطيل الاسم بالبيبي بينك */
+        /* مستطيل الاسم الانسيابي بالبيبي بينك */
         .name-highlight {
             color: #ffffff;
             font-weight: bold;
@@ -98,5 +100,77 @@
             background: linear-gradient(135deg, #ff8da1, #ffb2c1);
             padding: 14px;
             border-radius: 18px;
-            box-shadow
+            box-shadow: 0 6px 20px rgba(255, 141, 161, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes floatMoon {
+            0%, 100% { transform: rotate(-15deg) translateY(0); }
+            50% { transform: rotate(-15deg) translateY(-8px); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="animation-container" id="animation-box">
+        <div class="moon"></div>
+    </div>
+
+    <div class="card">
+        <h1>✨ عـيـد أضـحـى مـبـارك ✨</h1>
+        <p>تقبل الله منكم صالح الأعمال وصالح الدعاء، وأعاده الله عليكم بالخير واليمن والبركات.</p>
+        <div id="greeting-name" class="name-highlight">جنات تُهنئكم بعيد الأضحى المبارك 🤍</div>
+    </div>
+
+    <script>
+        const animationBox = document.getElementById('animation-box');
+        
+        // نجوم ذهبية ولامعة فقط (بدون قلوب) ✨⭐
+        const items = [
+            { text: '⭐', color: '#ffd700', size: '16px' }, 
+            { text: '✦', color: '#ffd700', size: '14px' }, 
+            { text: '✨', color: '#ffd700', size: '12px' },
+            { text: '★', color: '#ffe44d', size: '15px' }
+        ];
+
+        function createFallingItem() {
+            const itemType = items[Math.floor(Math.random() * items.length)];
+            const element = document.createElement('div');
             
+            element.className = 'falling-item';
+            element.innerText = itemType.text;
+            element.style.color = itemType.color;
+            element.style.fontSize = itemType.size;
+            element.style.left = Math.random() * 100 + '%';
+            
+            const duration = Math.random() * 3 + 4; 
+            element.style.animationDuration = duration + 's';
+            
+            animationBox.appendChild(element);
+
+            setTimeout(() => {
+                element.remove();
+            }, duration * 1000);
+        }
+
+        // توليد النجوم بشكل مستمر وممتع
+        setInterval(createFallingItem, 350);
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const nameParam = urlParams.get('name');
+        if (nameParam) {
+            document.getElementById('greeting-name').innerText = decodeURIComponent(nameParam);
+        }
+    </script>
+
+</body>
+</html>
